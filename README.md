@@ -18,7 +18,7 @@ A Go backtester for the mechanical **NiftyShop** mean-reversion equity strategy 
 * Python 3 and `curl` (for downloading price and index data), and poppler's `pdftotext` (`brew install poppler`) for the NSE press releases.
 
 ### Download data
-Prices and index series are not in the repository. Download them into `.research-data/` (gitignored).
+Prices and index series are not in the repository. Download them into `.research-data/` (gitignored). NSE's website terms bar scripted collection of its data, which the scripts below do to NSE's sites; read the terms before you run them.
 
 Official NSE data for the `nifty50` and `niftymidcap150` universes (about 400 MB, 20 to 40 minutes; on a Mac wrap it in `caffeinate -i` so the machine does not sleep):
 ```bash
@@ -67,6 +67,7 @@ The tag [`findings-2026-10`](https://github.com/vishalvx/niftyshop-backtester/tr
 * **Strategy Rules**: See [strategy.md](strategy.md) for details on entry, exit, and averaging criteria.
 * **Long-run findings**: See [reports/long-run-findings.md](reports/long-run-findings.md). The complete backtest from the start of each index finds that no variant clears 15% a year after costs and tax and none reliably beats its own index after tax; earlier figures in `reports/report.md`, `reports/pivot_comparison_report.md` and `nifty-shop-v-pivot.md` do not reproduce and are marked as superseded.
 * **Momentum findings**: See [reports/momentum-nifty50-findings.md](reports/momentum-nifty50-findings.md). Eight momentum rotations on the Nifty 50, frozen in advance: the best match or beat the Nifty 50 index after costs and tax, but every one trails a Nifty200 Momentum 30 index fund by 4.5 points a year or more, so none is kept.
+* **Nifty 500 momentum findings**: See [reports/momentum-nifty500-findings.md](reports/momentum-nifty500-findings.md). Buying last year's best Nifty 500 stock, its start months and 15 one-step changes, a 30-stock side test and the comparison with real funds; nothing is kept as a live rule. Scripts and the dated member list are in [research/momentum500](research/momentum500/README.md).
 * **Architecture**: See [CONTEXT.md](CONTEXT.md) for the packages and the data each index has. The original engine (`cmd/backtester`) was retired in October 2026: it did not follow the written rules and its published numbers came from a data-loader bug.
 * **Contributing**: Check [CONTRIBUTING.md](CONTRIBUTING.md) to set up development and submit code changes.
 
