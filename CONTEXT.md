@@ -1,6 +1,6 @@
 # Project Context & Index Metadata
 
-This project is a Go-based backtester evaluating the mechanical NiftyShop mean-reversion strategy, and a momentum rotation, on the Nifty 50.
+StrategyX backtests rule-based strategies for Indian stocks. A Go backtester runs the NiftyShop mean-reversion rules and momentum rotations on the Nifty 50; a separate Python study covers momentum on the Nifty 500. Which beat their benchmark is tabled in the [README](README.md#which-strategies-beat-their-benchmark).
 
 ## 1. Supported Universes & Data Gates
 
@@ -32,6 +32,7 @@ The Nifty Midcap 50, Nifty Smallcap 50 and Nifty500 Momentum 50 lists were remov
 * **`internal/analytics`**: strategy metrics (CAGR, drawdown, Sharpe, Sortino, alpha and more).
 * **`internal/indicators`**: Simple Moving Average and pivot support levels (Classic, Fibonacci, Camarilla). The pivot levels feed the simulator's dormant `pivot` rule, which no preset uses.
 * **`research/`**: study scripts, rule files, an independent Python reference simulator (`research/py/ref_sim.py`), and the NSE data pipeline (`research/py/nse_fetch.py`, `research/py/nse_build.py`, hand-checked inputs and audit tables in `research/nse/`).
+* **[`research/momentum500/`](research/momentum500/README.md)**: the Nifty 500 momentum study, with its own simulator, dated member list (`nifty500_members.csv`, not a `-universe` of `cmd/research`) and report table writer. Findings: [`reports/momentum-nifty500-findings.md`](reports/momentum-nifty500-findings.md) (nothing kept as a live rule).
 
 The original engine (`cmd/backtester`, `internal/engine`, `internal/metrics`, `internal/portfolio`, `internal/config`, the `internal/data` loader, `run_all.sh` and `run_pivot_comparison.py`) was deleted in October 2026. It did not follow the written rules, counted every sale as a win, and its published numbers came from a data-loader bug.
 
