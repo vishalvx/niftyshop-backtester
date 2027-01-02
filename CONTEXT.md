@@ -1,6 +1,6 @@
 # Project Context & Index Metadata
 
-This project is a Go-based backtester evaluating the mechanical NiftyShop mean-reversion strategy, and a momentum rotation, on the Nifty 50. A separate Python study covers momentum on the Nifty 500.
+StrategyX backtests rule-based strategies for Indian stocks. A Go backtester runs the NiftyShop mean-reversion rules and momentum rotations on the Nifty 50; a separate Python study covers momentum on the Nifty 500. Which beat their benchmark is tabled in the [README](README.md#which-strategies-beat-their-benchmark).
 
 ## 1. Supported Universes & Data Gates
 

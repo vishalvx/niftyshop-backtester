@@ -1,4 +1,4 @@
-# Contributing to NiftyShop Backtester
+# Contributing to StrategyX
 
 We welcome contributions to improve the backtester's performance, indicators, and reporting features.
 
