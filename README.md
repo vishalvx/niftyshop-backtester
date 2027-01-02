@@ -53,6 +53,13 @@ zsh research/run_complete.sh        # the Nifty 50 tables for nsx and nsx-lot
 zsh research/py/verify_sim.sh       # Go simulator against the independent Python reference
 ```
 
+### Reproduce the Nifty 500 momentum study
+The study is in Python and needs NumPy. Its price panel is not in the repository and the download steps above do not create it, so a fresh clone cannot run these until the inputs are in `.research-data/momentum500/`; [research/momentum500/README.md](research/momentum500/README.md) lists them.
+```bash
+python3 research/momentum500/study.py            # every simulation
+python3 research/momentum500/tables.py --check   # the report's tables against the results
+```
+
 ### Removed in October 2026
 The study tested NiftyShop on four member lists and with V-Pivot entry filters. Only the Nifty 50 list is trustworthy, and no V-Pivot variant beat its own index after tax, so the rest was removed:
 * the Nifty Midcap 50, Nifty Smallcap 50 and Nifty500 Momentum 50 member lists (`internal/data/*_weights.csv`) and their `-universe` values. They were stale or made up (see [issue #4](https://github.com/vishalvx/niftyshop-backtester/issues/4)).
